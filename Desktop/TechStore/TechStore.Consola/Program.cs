@@ -10,6 +10,7 @@ do
     Console.WriteLine("1. Operaciones con ADO.NET");
     Console.WriteLine("2. Operaciones con EF Core");
     Console.WriteLine("3. Pruebas de rendimiento");
+    Console.WriteLine("4. Prueba de Rollback");
     Console.WriteLine("0. Salir");
     Console.WriteLine("====================================");
     Console.Write("Seleccione una opcion: ");
@@ -33,7 +34,10 @@ do
             Console.Clear();
             PruebasRendimiento.EjecutarTodas();
             break;
-
+        case 4:
+            Console.Clear();
+            PruebasRendimiento.ProbarRollback();
+            break;
         case 0:
             Console.WriteLine("Gracias por utilizar TechStore.");
             break;

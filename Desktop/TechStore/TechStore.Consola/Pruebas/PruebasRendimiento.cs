@@ -713,7 +713,66 @@ public static void MostrarTablaComparativa()
                     tiempoAdo,
                     tiempoEf);
             }
+                    public static void ProbarRollback()
+        {
+            var repoVenta = new VentaRepositorioAdo();
+            var repoProducto = new ProductoRepositorioAdo();
 
+            var producto1 = repoProducto.ObtenerPorId(1);
+            var producto2 = repoProducto.ObtenerPorId(2);
+
+            if (producto1 == null || producto2 == null ||
+                producto1.Stock < 1)
+            {
+                Console.WriteLine("Productos no disponibles para la prueba.");
+                return;
+            }
+
+            int stockAntes1 = producto1.Stock;
+            int stockAntes2 = producto2.Stock;
+
+            Console.WriteLine("=== PRUEBA DE ROLLBACK ADO.NET ===");
+
+            Console.WriteLine("\nStock antes de la transaccion:");
+            Console.WriteLine($"Producto 1: {stockAntes1}");
+            Console.WriteLine($"Producto 2: {stockAntes2}");
+
+            var items = new List<(int IdProducto, int Cantidad)>
+            {
+                (1, 1),
+                (2, stockAntes2 + 100)
+            };
+
+            try
+            {
+                Console.WriteLine("\nIntentando registrar venta...");
+
+                repoVenta.RegistrarVenta(1, items);
+
+                Console.WriteLine("ERROR: La venta no debio completarse.");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"\nError provocado: {ex.Message}");
+            }
+
+            int stockDespues1 = repoProducto.ObtenerPorId(1)!.Stock;
+            int stockDespues2 = repoProducto.ObtenerPorId(2)!.Stock;
+
+            Console.WriteLine("\nStock despues de la transaccion:");
+            Console.WriteLine($"Producto 1: {stockDespues1}");
+            Console.WriteLine($"Producto 2: {stockDespues2}");
+
+            if (stockAntes1 == stockDespues1 &&
+                stockAntes2 == stockDespues2)
+            {
+                Console.WriteLine("\nStock original conservado.");
+            }
+            else
+            {
+                Console.WriteLine("\nERROR: El stock fue modificado.");
+            }
+        }
         // Ejecutar todos los escenarios de rendimiento
         public static void EjecutarTodas()
         {
